@@ -1,0 +1,20 @@
+{
+  "title": "WIKETYM: Automated Arabic Etymological Dictionary Builder",
+  "description": "Python pipeline used to construct WIKETYM, an automated Arabic etymological dictionary with graded reliability, derived from English Wiktionary. Accompanies the Scientific Data Data Descriptor: Al-Said, A. B. WIKETYM: An Automated Arabic Etymological Dictionary with Graded Reliability and Cross-Lingual Replicability.",
+  "creators": [
+    {
+      "name": "Al-Said, Almoataz B.",
+      "affiliation": "Kuwait University; Cairo University"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "Arabic language",
+    "etymology",
+    "historical linguistics",
+    "computational lexicography",
+    "Wiktionary",
+    "Semitic languages"
+  ]
+}
