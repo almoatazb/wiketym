@@ -1,8 +1,6 @@
 # Arabic Etymological Dictionary Builder
 
-An automated pipeline that constructs a graded, evidence-based Arabic etymological dictionary from the English Wiktionary XML dump. This is the reference implementation accompanying the Data Descriptor:
-
-> Al-Said, A. B. WIKETYM: An Automated Arabic Etymological Dictionary with Graded Reliability and Cross-Lingual Replicability. *Scientific Data* (2026). [DOI to be inserted upon publication]
+An automated pipeline that constructs a graded, evidence-based Arabic etymological dictionary from the English Wiktionary XML dump. This is the reference implementation accompanying a Data Descriptor manuscript currently under peer review. Full citation details, including the DOI, will be added here upon publication.
 
 The resulting dataset (WIKETYM) is deposited separately — see the paper's Data Availability statement.
 
@@ -23,7 +21,7 @@ Each entry receives a four-grade reliability score (A–D), an explicit epistemi
 
 ## Input
 
-A local copy of the English Wiktionary XML dump (`enwiktionary` export), optionally pre-filtered to the `Arabic lemmas` category for faster processing. The corpus and statistics reported in the accompanying paper were built from the dump dated **2026-03** (`WIKTIONARY_DUMP_DATE` in the script); results will differ for other dump dates as Wiktionary's Arabic etymology coverage changes over time. Both plain `.xml` and gzip-compressed `.xml.gz` input are supported.
+The Arabic section of the English Wiktionary XML dump, pre-filtered to a single-language `arabic_pure.xml` (or `.xml.gz`) file using [WIKIPURE](https://github.com/almoatazb/wikipure) v1.0 ([Al-Said, 2026](https://doi.org/10.5281/zenodo.21429856)), a standalone extraction tool. The corpus and statistics reported in the accompanying paper were built from the dump dated **2026-03** (`WIKTIONARY_DUMP_DATE` in the script); results will differ for other dump dates as Wiktionary's Arabic etymology coverage changes over time. Both plain `.xml` and gzip-compressed `.xml.gz` input are supported.
 
 ## Usage
 
@@ -53,13 +51,11 @@ The evidence architecture, reliability grading, and chain-construction logic are
 
 ## Version history
 
-**v1.0.0** (first public release, 2026) — corresponds to internal development version 2.10. Includes three corrections identified during preparation of the accompanying Data Descriptor, each verified against the full corpus and documented with quantified impact in the paper's Technical Validation section:
+**v1.0.0** (first public release, 2026) — includes three corrections identified during preparation of the accompanying Data Descriptor, each verified against the full corpus and documented with quantified impact in the paper's Technical Validation section:
 
 - **Temporal-depth ordering**: corrected chain step-ordering, which previously placed the entire ancient-world stratum before classical co-Semitic sources instead of elevating only Akkadian specifically (affected 291 entries)
 - **Epistemic-status labelling**: corrected root-index-inferred entries being labelled `"documented"` instead of `"presumed"` (affected 2,519 entries)
 - **Attestation-passage extraction**: corrected a regular-expression argument-ordering bug that left quoted passage/translation text empty for effectively all parsed citations despite well-formed source data
-
-See `v2_8_to_v1_0_0_full.diff` (included in the repository) for line-level detail against the pre-release baseline.
 
 ## License
 
@@ -68,4 +64,8 @@ Data produced by running this software inherits the CC BY-SA 4.0 license of the 
 
 ## Citation
 
-If you use this software or the WIKETYM dataset, please cite the accompanying Data Descriptor (full citation above).
+If you use this software, please cite:
+
+> Al-Said, A. B. (2026). *WIKETYM: Automated Arabic Etymological Dictionary Builder* (Version v1.0.0) [Computer software]. Zenodo.
+
+A Data Descriptor manuscript accompanying this software and the WIKETYM dataset is currently under peer review. Full citation details for the paper will be added here upon publication.

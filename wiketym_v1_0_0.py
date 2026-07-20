@@ -2,21 +2,20 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-  ARABIC ETYMOLOGICAL DICTIONARY BUILDER  v1.0.0
+  WIKETYM  v1.0.0
   A Lemma-Centric Automated Arabic Etymological Dictionary from Wiktionary
 ================================================================================
 Author:       Almoataz B. Al-Said
-Organization: Moataz Tools
+Affiliation:  Kuwait University; Cairo University
 Year:         2026
 License:      MIT License (see LICENSE file)
 
 Public release notes:
-  This is the first public release (v1.0.0), corresponding to internal
-  development version 2.10. It incorporates three corrections identified
-  during preparation of the accompanying WIKETYM Data Descriptor
-  (temporal-depth ordering, epistemic-status labelling, and attestation-
-  passage extraction); see the CHANGELOG / paper's Technical Validation
-  section for details and quantified impact.
+  This is the first public release (v1.0.0). It incorporates three
+  corrections identified during preparation of the accompanying WIKETYM
+  Data Descriptor (temporal-depth ordering, epistemic-status labelling,
+  and attestation-passage extraction); see the paper's Technical
+  Validation section for details and quantified impact.
 
 Source data:
   Processes the English Wiktionary XML dump, filtered to pages in the
@@ -68,10 +67,10 @@ This tool therefore:
         ultimate  = "Middle Persian rōzīg" (via رزق → رَزَقَ → مرزوق)
 
   (4) Assigns a four-star reliability rating that tracks evidence quality
-      and propagation depth, fully aligned with Al-Said (2024).
+      and propagation depth, fully aligned with Al-Said (2023).
 
 --------------------------------------------------------------------------------
-THREE CLASSIFICATION AXES  (Al-Said 2024)
+THREE CLASSIFICATION AXES  (Al-Said 2023)
 -----------------------------------------
 
   Axis 1 — Derivation type (proximate)
@@ -121,7 +120,7 @@ USAGE
       [--verbose]                         \\
       [--sample-only]
 
-  Input: arabic_pure.xml.gz  produced by WIKILEXIS v1.0
+  Input: arabic_pure.xml.gz  produced by WIKIPURE v1.0
 ================================================================================
 """
 
@@ -2763,11 +2762,14 @@ class OutputWriter:
         this  = comp["this_dictionary"]
 
         lines = [
-            "# Arabic Etymological Dictionary — Auto-Generated (v2.0)",
+            "# WIKETYM — Auto-Generated Dictionary Overview (v1.0.0)",
             "",
-            f"**Author:** Almoataz B. Al-Said — Cairo University, Faculty of Arts  ",
-            f"**Generator:** Arabic Etymological Dictionary Builder v2.0  ",
-            f"**Source:** English Wiktionary via WIKILEXIS v1.0  ",
+            f"**Author:** Almoataz B. Al-Said — Department of Arabic Language and "
+            f"Literature, Faculty of Arts, Kuwait University; Department of "
+            f"Linguistics, Semitic, and Oriental Studies, Faculty of Dar Al-Ulum, "
+            f"Cairo University  ",
+            f"**Generator:** WIKETYM v1.0.0  ",
+            f"**Source:** English Wiktionary via WIKIPURE v1.0  ",
             f"**Processing time:** {elapsed:.1f} s  ",
             "",
             "---",
@@ -2964,7 +2966,7 @@ class OutputWriter:
             "الأداة": {
                 "الاسم":         "WIKETYM",
                 "الإصدار":       "1.0.0",
-                "المنظومة":      "ويكيلكسس WIKILEXIS v1.0",
+                "المنظومة":      "WIKIPURE v1.0",
             },
             "المصدر": {
                 "الاسم":         "ويكشنري الإنجليزي",
@@ -2989,12 +2991,12 @@ class OutputWriter:
             "tool": {
                 "name":         "WIKETYM",
                 "version":      "1.0.0",
-                "component_of": "WIKILEXIS v1.0",
+                "component_of": "WIKIPURE v1.0",
             },
             "source": {
                 "name":         "English Wiktionary",
                 "url":          "https://en.wiktionary.org",
-                "dump_used":    "enwiktionary — arabic_pure.xml (via WIKILEXIS v1.0)",
+                "dump_used":    "enwiktionary — arabic_pure.xml (via WIKIPURE v1.0)",
                 "license":      "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
                 "license_url":  "https://creativecommons.org/licenses/by-sa/4.0/",
             },
@@ -3016,12 +3018,12 @@ class OutputWriter:
             "tool": {
                 "name":         "WIKETYM",
                 "version":      "1.0.0",
-                "component_of": "WIKILEXIS v1.0",
+                "component_of": "WIKIPURE v1.0",
             },
             "source": {
                 "name":         "English Wiktionary",
                 "url":          "https://en.wiktionary.org",
-                "dump_used":    "enwiktionary — arabic_pure.xml (via WIKILEXIS v1.0)",
+                "dump_used":    "enwiktionary — arabic_pure.xml (via WIKIPURE v1.0)",
                 "license":      "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
                 "license_url":  "https://creativecommons.org/licenses/by-sa/4.0/",
             },
@@ -3059,9 +3061,9 @@ class OutputWriter:
                     "1": "Root-index linkage only (weakest inference) — ★",
                 },
                 "reference": (
-                    "Al-Said, A. B. (2024). The Arabic Etymological Dictionary: "
-                    "Methodology and Model. Annals of the Faculty of Arts and "
-                    "Social Sciences, Kuwait University, 44."
+                    "Al-Said, A. B. (2023). Etymological dictionary for Arabic: "
+                    "Methodology and model. Annals of Arts and Social Sciences, "
+                    "43(951), 9-128. https://doi.org/10.34120/0757-043-951-005"
                 ),
             },
             "corpus_summary": {
@@ -3122,10 +3124,9 @@ class OutputWriter:
                 },
             },
             "citation": (
-                f"Al-Said, A. B. ({time.strftime('%Y')}). "
-                "Arabic Etymological Dictionary (v2.0) [Dataset]. "
-                "Generated from English Wiktionary via WIKILEXIS. "
-                f"Available: arabic_etymological_dictionary.json"
+                "Al-Said, A. B. (2026). WIKETYM: An Automated Arabic Etymological "
+                "Dictionary -- Dataset [Dataset]. Zenodo. "
+                "https://doi.org/10.5281/zenodo.21367073"
             ),
         }
 
@@ -3584,7 +3585,7 @@ class Pipeline:
 
         print(f"""
 {'═'*70}
-  ARABIC ETYMOLOGICAL DICTIONARY BUILDER v2.0 — COMPLETE
+  WIKETYM v1.0.0 — COMPLETE
 {'═'*70}
 
   CORPUS
@@ -3656,7 +3657,7 @@ def _auto_discover() -> Tuple[Path, Path]:
 def main() -> None:
     ap = argparse.ArgumentParser(
         description=(
-            "Arabic Etymological Dictionary Builder v2.0\n"
+            "WIKETYM v1.0.0\n"
             "Lemma-centric · three-layer etymology linkage\n\n"
             "ZERO-ARGUMENT MODE (recommended):\n"
             "  Place this script next to arabic_pure.xml[.gz] and run:\n"
