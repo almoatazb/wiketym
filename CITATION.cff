@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "WIKETYM: Automated Arabic Etymological Dictionary Builder"
+version: "1.0.0"
+date-released: "2026-07-20"
+authors:
+  - family-names: "Al-Said"
+    given-names: "Almoataz B."
+    affiliation: "Kuwait University; Cairo University"
+    orcid: "https://orcid.org/0000-0002-3174-1683"
+repository-code: "https://github.com/almoatazb/wiketym"
+abstract: >
+  Reference implementation of the WIKETYM processing pipeline for
+  constructing a graded, evidence-based Arabic etymological dictionary
+  from the English Wiktionary XML dump. Resolves etymological evidence
+  through three ordered layers of decreasing reliability (documentary
+  templates, proximate derivation, root-index inference), assigning
+  each lemma a four-grade reliability score and an explicit
+  epistemic-status flag. See the accompanying Data Descriptor
+  manuscript (currently under peer review) for the complete
+  methodology and technical validation.
+keywords:
+  - Arabic language
+  - historical linguistics
+  - etymology
+  - computational lexicography
+  - Semitic languages
+  - Wiktionary
+  - digital humanities
+license: MIT
